@@ -9,3 +9,6 @@ __pycache__/
 build/
 dist/
 *.egg-info/
+
+# Planning documents stay on this computer, out of the public repository
+docs/*-plan.md
