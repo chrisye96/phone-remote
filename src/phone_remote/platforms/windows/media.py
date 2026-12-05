@@ -7,6 +7,7 @@
 """
 import asyncio
 import datetime
+import logging
 import threading
 
 from ...mediakind import classify, readable
@@ -22,6 +23,21 @@ except ImportError:
     SessionManager = None
 
 POLL_SECONDS = 0.5
+SEEK_CHECK_SECONDS = 3  # after a seek, when to log what the browser reports
+
+log = logging.getLogger("phone_remote")
+
+
+def describe(session):
+    """Where the browser says it is, for the log."""
+    try:
+        timeline, info = session.get_timeline_properties(), session.get_playback_info()
+        age = (datetime.datetime.now(datetime.timezone.utc) - timeline.last_updated_time).total_seconds()
+        status = getattr(info.playback_status, "name", info.playback_status)
+        return "at %.1f of %.1f, %s, speed %s, reported %.1f s ago" % (
+            timeline.position.total_seconds(), timeline.end_time.total_seconds(), status, info.playback_rate, age)
+    except OSError:
+        return "unreadable"
 
 
 class MediaWatcher:
@@ -86,9 +102,18 @@ class MediaWatcher:
         # The position was worked out from what the phone shows, so it is wrong for anything else
         try:
             duration = session.get_timeline_properties().end_time.total_seconds()
-            if duration > 0 and await self._holds(session, title):
-                target = max(0, min(duration - 1, seconds))
-                await session.try_change_playback_position_async(int(target * 10_000_000))
+            if duration <= 0:
+                return
+            if not await self._holds(session, title):
+                log.info("seek to %.1f dropped: the browser shows something else now", seconds)
+                return
+            target = max(0, min(duration - 1, seconds))
+            # Players report jumps in their own ways (late, or 0 while reloading); the log shows how this one did
+            log.info("seek to %.1f; browser before: %s", target, describe(session))
+            await session.try_change_playback_position_async(int(target * 10_000_000))
+            asyncio.get_running_loop().call_later(
+                SEEK_CHECK_SECONDS, lambda: log.info("%d s after seek to %.1f; browser: %s",
+                                                     SEEK_CHECK_SECONDS, target, describe(session)))
         except OSError:
             pass
 

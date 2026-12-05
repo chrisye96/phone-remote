@@ -103,6 +103,17 @@ console.log(JSON.stringify(%s.map(run)));""" % json.dumps([events for events, _ 
                                 capture_output=True, check=True)
         self.assertEqual(json.loads(result.stdout), [count for _, count in HOLD_CASES])
 
+    @unittest.skipUnless(shutil.which("node"), "needs Node.js to run the page's JavaScript")
+    def test_each_tap_of_fwd_15s_moves_the_video_about_15s(self):
+        # However the browser reports a jump (late, reading 0 while it reloads, a wobbling length),
+        # tapping on must not send the video minutes away from where it is
+        result = subprocess.run(["node", str(Path(__file__).parent / "media_sim.mjs"), str(WEB / "js" / "media.js")],
+                                capture_output=True, check=True)
+        for browser, moves in json.loads(result.stdout).items():
+            with self.subTest(browser=browser):
+                self.assertEqual(len(moves), 10)
+                self.assertTrue(all(abs(move - 15) <= 3 for move in moves), moves)
+
     def test_every_seek_step_on_offer_has_its_icons(self):
         # The number is drawn into the icon, so a step without one would leave the key blank
         icons = (WEB / "icons.svg").read_text(encoding="utf-8")
