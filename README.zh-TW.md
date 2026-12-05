@@ -57,7 +57,7 @@ Windows：按兩下 `scripts\build-windows.bat`，會在 `dist\` 中產生 `Phon
 
 macOS：執行 `sh scripts/build-macos.sh`，會在 `dist/` 中產生 `PhoneRemote.app` 和它的 zip 壓縮檔。這個應用程式只能在與建置它的電腦同類的 Mac 上執行（Apple 晶片或 Intel），而且沒有用 Apple 開發者帳號簽署，所以在別台 Mac 上第一次開啟時會要求確認。
 
-正式發行版也由 GitHub Actions 以同樣的方式建置：推送 `v0.5.0` 這類標籤，就會執行測試、建置 exe 和兩個 Mac 應用程式，並發布到發行頁面（`.github/workflows/release.yml`）。Pull Request 則會執行測試並試建置一次。
+正式發行版也由 GitHub Actions 以同樣的方式建置：推送 `v0.5.0` 這類標籤，就會執行測試、建置 exe 和兩個 Mac 應用程式，並發布到發行頁面（`.github/workflows/release.yml`）。Pull Request 則會執行測試並試建置 exe；改到 Mac 相關程式碼的 Pull Request 才會連 Mac 應用程式一起建置，想全部建置可以手動執行（Actions > Build > Run workflow）。
 
 ## 遙控器的四個頁面
 

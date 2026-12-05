@@ -57,7 +57,7 @@ Windows: double-click `scripts\build-windows.bat`. It produces `PhoneRemote.exe`
 
 macOS: run `sh scripts/build-macos.sh`. It produces `PhoneRemote.app` and a zip of it in `dist/`. The app only runs on the kind of Mac that built it (Apple chip or Intel), and it is not signed with an Apple developer account, so another Mac asks for confirmation the first time it is opened.
 
-Releases are built the same way by GitHub Actions: pushing a tag such as `v0.5.0` runs the tests, builds the exe and both Mac apps, and publishes them on the releases page (`.github/workflows/release.yml`). Pull requests get the tests and a trial build.
+Releases are built the same way by GitHub Actions: pushing a tag such as `v0.5.0` runs the tests, builds the exe and both Mac apps, and publishes them on the releases page (`.github/workflows/release.yml`). Pull requests get the tests and a trial build of the exe; the Mac apps are built too when a pull request touches Mac code, and a manual run (Actions > Build > Run workflow) builds everything.
 
 ## The four screens
 
