@@ -2,7 +2,7 @@
 
 
 def empty_media_state():
-    """playing 为 True / False，读不到时为 None；pos 和 dur 是秒，vol 是 0-100。"""
+    """playing 为 True / False，读不到时为 None；pos 和 dur 是秒，vol 是 0-100（由 Platform.volume 填）。"""
     # kind is "music", "video" or "" (see mediakind.py); app is the name of what is playing it
     # rate is how fast pos moves while playing: 1 normally, 0 while the video is stuck loading
     return {"playing": None, "title": "", "artist": "", "kind": "", "app": "",
@@ -47,6 +47,11 @@ class Platform:
         """dy 为正表示向上滚，单位大致是像素。"""
         raise NotImplementedError
 
+    def current_page(self):
+        """The address of the page open in the frontmost browser window, as its address bar shows it
+        (often without https://), or "" when there is none to read. The phone offers it for a new shortcut."""
+        return ""
+
     # 窗口
     def list_windows(self):
         """返回 [{"id", "title", "app", "active"}]，按从前到后的顺序。"""
@@ -56,6 +61,13 @@ class Platform:
         raise NotImplementedError
 
     # 媒体
+    def volume(self):
+        """(level 0-100, muted) read right now, or None when it cannot be read (no output device).
+
+        Read on every state poll and after each volume key, so it must be quick and safe from any thread.
+        """
+        return None
+
     def media_state(self):
         return empty_media_state()
 

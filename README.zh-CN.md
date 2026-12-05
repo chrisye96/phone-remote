@@ -78,7 +78,7 @@ macOS：运行 `sh scripts/build-macos.sh`，会在 `dist/` 里生成 `PhoneRemo
 
 ### 常用网页
 
-浏览页的“常用”里最多放 4 个网页快捷方式，点一下就在电脑的浏览器里打开。点“+ 添加”填网址（写 `bilibili.com` 这样就行），名称留空会自动读取网页名称，圆点的颜色取自网页的主题色或图标。长按一个快捷方式可以修改或删除（用键盘时按菜单键或 Shift+F10）。它们保存在配置文件的 `shortcuts` 里。
+浏览页的“常用”里最多放 4 个网页快捷方式，点一下就在电脑的浏览器里打开。点“+ 添加”填网址（写 `bilibili.com` 这样就行）；在 Windows 上也可以点“填入电脑上正在看的网页”，它从最前面的 Chrome、Edge、Brave、Vivaldi、Opera 或 Firefox 窗口的地址栏读出网址，不会按键，也不碰剪贴板。名称留空会自动读取网页名称，圆点的颜色取自网页的主题色或图标。长按一个快捷方式可以修改或删除（用键盘时按菜单键或 Shift+F10）。它们保存在配置文件的 `shortcuts` 里。
 
 ### 平板，以及横着拿手机
 
@@ -153,7 +153,7 @@ src/phone_remote/
   i18n.py          电脑端的界面语言（手机页面的在 web/js/i18n.js）
   platforms/       每个系统一套实现，其他代码只用 base.py 里的接口
     base.py
-    windows/       input.py  windows.py  media.py  audio.py
+    windows/       input.py  windows.py  media.py  audio.py  browser.py  com.py
     macos/         input.py  windows.py  media.py
   web/             手机页面：index.html、css/、js/（按功能分模块）、icons.svg、vendor/
 tests/             自动测试，不碰真实的键盘鼠标

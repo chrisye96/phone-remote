@@ -1,5 +1,7 @@
 """Windows 实现。"""
 from ..base import Platform
+from . import audio as _audio
+from . import browser as _browser
 from . import input as _input
 from . import windows as _windows
 from .media import MediaWatcher
@@ -26,6 +28,8 @@ class WindowsPlatform(Platform):
     list_windows = staticmethod(_windows.list_windows)
     focus_window = staticmethod(_windows.focus_window)
     show_error = staticmethod(_windows.show_error)
+    volume = staticmethod(_audio.read_volume)
+    current_page = staticmethod(_browser.current_page)
 
     def media_state(self):
         return self._media.state()

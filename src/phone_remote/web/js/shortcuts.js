@@ -9,6 +9,7 @@ const sheet = document.getElementById("sheet"), form = document.getElementById("
 const title = document.getElementById("sheettitle"), error = document.getElementById("sheeterror");
 const urlInput = document.getElementById("sheeturl"), nameInput = document.getElementById("sheetname");
 const saveButton = document.getElementById("sheetsave"), deleteButton = document.getElementById("sheetdelete");
+const currentButton = document.getElementById("sheetcurrent");   // removed by main.js on a computer that cannot read it
 const LONG_PRESS = 550;
 let shortcuts = [], max = 4, editing = null;   // editing：正在改第几个，null 表示新增
 
@@ -21,6 +22,7 @@ function openSheet(index, focus = index === null) {
   nameInput.value = item.name;
   error.textContent = "";
   deleteButton.hidden = index === null;
+  if (currentButton) currentButton.hidden = index !== null;
   sheet.hidden = false;
   if (focus) urlInput.focus();
 }
@@ -91,6 +93,17 @@ export function initShortcuts() {
       else error.textContent = t("Can't save: the address should look like bilibili.com or https://…");
     });
   });
+  // Fills in the address only: the user still sees it, can name it, and saves it through the usual checks
+  if (currentButton) currentButton.addEventListener("click", () => {
+    currentButton.disabled = true;
+    send({ a: "current_page" }).then(page => {
+      currentButton.disabled = false;
+      if (!page) return;   // send already says why the computer could not be reached
+      if (page.url) { urlInput.value = page.url; error.textContent = ""; }
+      else error.textContent = t("No web page found on the computer: open it in Chrome or Edge first");
+    });
+  });
+  urlInput.addEventListener("input", () => { error.textContent = ""; });
   deleteButton.addEventListener("click", () => {
     send({ a: "shortcut_delete", i: editing }).then(list => { if (Array.isArray(list)) { renderShortcuts(list); closeSheet(); } });
   });
