@@ -1,7 +1,7 @@
 // 播放状态：定时问电脑，更新播放键、标题、进度条和音量。
 // 浏览器上报“播放 / 暂停”可能晚十秒左右，所以按下播放键后先按预期显示，过一会儿再以电脑为准。
 import { send, token } from "./api.js";
-import { commands } from "./buttons.js";
+import { commands, onReply } from "./buttons.js";
 import { t } from "./i18n.js";
 import { onPress } from "./press.js";
 
@@ -18,6 +18,9 @@ const track = document.getElementById("track"), fill = document.getElementById("
 const media = { playing: null, title: "", pos: 0, dur: 0, rate: 1, at: 0, holdPlay: 0, holdPos: 0, serverPos: 0 };
 const stateListeners = [];
 let dragging = null;
+// When the request behind the volume on show was sent. Answers can arrive out of order, and an older one must
+// not put back the volume from before a key press (a poll and a held volume key overlap all the time)
+let volSent = -Infinity;
 
 // 每次从电脑拿到状态后通知（定时暂停用它显示剩余时间）
 export function onState(fn) { stateListeners.push(fn); }
@@ -64,7 +67,14 @@ function render() {
   }
 }
 
-function applyState(state) {
+function showVolume(state, sent) {
+  if (sent < volSent) return;
+  volSent = sent;
+  const volText = state.vol === null || state.vol === undefined ? "" : state.muted ? t("Muted") : t("Volume {n}", { n: state.vol });
+  volBoxes.forEach(box => { box.textContent = volText; });
+}
+
+function applyState(state, sent) {
   const now = performance.now();
   const newVideo = state.dur !== media.dur || state.title !== media.title;
   const moved = Math.abs(state.pos - media.serverPos) > 2;   // 电脑上的进度跳了，说明发生过跳转
@@ -81,15 +91,15 @@ function applyState(state) {
   media.app = state.app || "";
   if (newVideo) setPos(state.pos);
   else if (now > media.holdPos && Math.abs(state.pos - localPos()) > 2 && (moved || state.playing === media.playing)) setPos(state.pos);
-  const volText = state.vol === null || state.vol === undefined ? "" : state.muted ? t("Muted") : t("Volume {n}", { n: state.vol });
-  volBoxes.forEach(box => { box.textContent = volText; });
+  showVolume(state, sent);
   stateListeners.forEach(fn => fn(state));
   render();
 }
 
 export function pollState() {
   if (document.hidden || !token) return;
-  send({ a: "state" }).then(state => { if (state && typeof state === "object") applyState(state); });
+  const sent = performance.now();
+  send({ a: "state" }).then(state => { if (state && typeof state === "object") applyState(state, sent); });
 }
 
 // Seeking: dragging the progress bar and the Back and Fwd keys all become an absolute position for the computer
@@ -111,6 +121,7 @@ export function initMedia() {
   setInterval(render, 500);
   document.addEventListener("visibilitychange", pollState);
   pollState();
+  onReply((reply, sent) => { if (reply && typeof reply === "object" && "vol" in reply) showVolume(reply, sent); });
 
   // The play button says which way to go and what this page is showing, so that a second press, or
   // one sent before the next poll, cannot start something else that has become current on the computer

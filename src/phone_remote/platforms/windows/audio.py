@@ -1,5 +1,6 @@
 """Windows：读系统音量。直接调用系统音频接口（Core Audio），不依赖第三方库。"""
 import ctypes
+import threading
 from ctypes import POINTER, byref, c_float, c_int, c_long, c_ulong, c_void_p
 
 ole32 = ctypes.windll.ole32
@@ -40,13 +41,19 @@ def _release(obj):
         _method(obj, RELEASE)(obj)
 
 
-def init_thread():
-    """每个要读音量的线程先调一次。"""
-    ole32.CoInitializeEx(None, 0)
+_com = threading.local()
+
+
+def _init_thread():
+    """COM must be started once in each thread that reads the volume; requests each run in their own."""
+    if not getattr(_com, "ready", False):
+        ole32.CoInitializeEx(None, 0)
+        _com.ready = True
 
 
 def read_volume():
-    """返回 (音量 0-100, 是否静音)；读不到（比如没有输出设备）时返回 None。"""
+    """返回 (音量 0-100, 是否静音)；读不到（比如没有输出设备）时返回 None。可以从任何线程调用。"""
+    _init_thread()
     enumerator, device, volume = c_void_p(), c_void_p(), c_void_p()
     try:
         if ole32.CoCreateInstance(byref(CLSID_DEVICE_ENUMERATOR), None, CLSCTX_ALL,

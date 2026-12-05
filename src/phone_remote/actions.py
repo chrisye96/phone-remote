@@ -2,6 +2,7 @@
 import re
 import socket
 import threading
+import time
 import webbrowser
 
 from . import __version__, siteinfo
@@ -25,6 +26,9 @@ ACTION_FEATURE = {
 # so a locked screen or lost Wi-Fi cannot leave the computer stuck in the middle of a drag.
 HOLD_SECONDS = 3
 MAX_TEXT = 10000  # characters typed in one go
+VOLUME_KEYS = ("volup", "voldown", "mute")
+# Windows applies a volume key a few milliseconds after it is sent; at 100 or 0 nothing changes at all
+VOLUME_WAIT = 0.25
 
 BARE_HOST = re.compile(r"^[\w-]+(\.[\w-]+)+([/:?#]|$)")
 
@@ -72,8 +76,14 @@ class Dispatcher:
                 "version": __version__, "features": self.features,
                 "shortcuts": self.shortcuts, "max_shortcuts": MAX_SHORTCUTS}
 
+    def _volume(self):
+        """{"vol", "muted"} as the computer has them right now; None when hidden or unreadable."""
+        volume = self.platform.volume() if self.enabled("volume_display") else None
+        return {"vol": volume[0], "muted": volume[1]} if volume else None
+
     def _do_state(self, msg):
         state = dict(self.platform.media_state())
+        state.update(self._volume() or {})
         if not self.enabled("play_state"):
             state.update(playing=None, title="", artist="", kind="", app="")
         if not self.enabled("progress"):
@@ -143,7 +153,18 @@ class Dispatcher:
         self.platform.focus_window(msg.get("id"))
 
     def _do_key(self, msg):
-        self.platform.press(*parse_combo(msg.get("k")))
+        # A volume key answers with the new volume, so the phone shows it now instead of at its next poll
+        mods, name = parse_combo(msg.get("k"))
+        before = self._volume() if name in VOLUME_KEYS else None
+        self.platform.press(mods, name)
+        if before is None:
+            return None
+        deadline = time.monotonic() + VOLUME_WAIT
+        while True:
+            after = self._volume()
+            if after != before or time.monotonic() >= deadline:
+                return after
+            time.sleep(0.005)
 
     def _do_text(self, msg):
         # Line breaks are kept; within a line, runs of spaces (dictation leaves them) become one
