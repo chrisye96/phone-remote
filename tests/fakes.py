@@ -10,6 +10,7 @@ class FakePlatform(Platform):
         self.media = empty_media_state()
         self.can_toggle = True
         self.vol = None  # what volume() reads: (level, muted), or None when there is no output device
+        self.page = ""  # what current_page() reads from the browser
         self.vol_lag = 0  # reads of volume() that still see the old level after a volume key, like Windows
 
     def show_error(self, title, text):
@@ -45,6 +46,9 @@ class FakePlatform(Platform):
 
     def mouse_scroll(self, dy):
         self.calls.append(("mouse_scroll", dy))
+
+    def current_page(self):
+        return self.page
 
     def list_windows(self):
         return [{"id": 1, "title": "Video", "app": "chrome", "active": True}]

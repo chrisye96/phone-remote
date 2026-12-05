@@ -311,6 +311,8 @@
   <form id="sheetform">
     <h3 id="sheettitle">Add shortcut</h3>
     <label>Address<input id="sheeturl" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="bilibili.com"></label>
+    <!-- Only when adding, and only Windows can read a browser's address bar so far (platforms/windows/browser.py) -->
+    <button type="button" class="big" id="sheetcurrent" data-only="win"><svg class="ic"><use href="icons.svg#screen-share"/></svg>Use the page open on the computer</button>
     <label>Name<input id="sheetname" type="text" maxlength="12" autocomplete="off" placeholder="Leave empty to use the page's own title"></label>
     <p id="sheeterror" class="error" role="alert"></p>
     <div class="row r12">

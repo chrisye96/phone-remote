@@ -19,6 +19,7 @@ ACTION_FEATURE = {
     "seek": "progress",
     "timer": "sleep_timer",
     "open": "open_sites", "shortcut_save": "open_sites", "shortcut_delete": "open_sites",
+    "current_page": "open_sites",
 }
 
 
@@ -140,6 +141,10 @@ class Dispatcher:
             self.shortcuts[index] = shortcut
         self._on_change()
         return self.shortcuts
+
+    def _do_current_page(self, msg):
+        # Only read here; the phone puts it in the form, and saving goes through shortcut_save's checks
+        return {"url": self.platform.current_page()}
 
     def _do_shortcut_delete(self, msg):
         del self.shortcuts[self._shortcut_index(msg)]

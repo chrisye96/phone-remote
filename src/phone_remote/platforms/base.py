@@ -47,6 +47,11 @@ class Platform:
         """dy 为正表示向上滚，单位大致是像素。"""
         raise NotImplementedError
 
+    def current_page(self):
+        """The address of the page open in the frontmost browser window, as its address bar shows it
+        (often without https://), or "" when there is none to read. The phone offers it for a new shortcut."""
+        return ""
+
     # 窗口
     def list_windows(self):
         """返回 [{"id", "title", "app", "active"}]，按从前到后的顺序。"""

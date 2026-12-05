@@ -94,6 +94,8 @@ const TABLES = {
     "Delete this shortcut": "删除这个快捷方式",
     "Enter an address first": "先填网址",
     "Reading the page…": "正在读取网页…",
+    "Use the page open on the computer": "填入电脑上正在看的网页",
+    "No web page found on the computer: open it in Chrome or Edge first": "电脑上没找到网页：先在 Chrome 或 Edge 里打开",
     "Can't save: the address should look like bilibili.com or https://…": "保存不了：网址要像 bilibili.com 或 https://… 这样",
 
     // type
