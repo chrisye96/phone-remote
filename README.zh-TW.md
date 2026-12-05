@@ -78,7 +78,7 @@ macOS：執行 `sh scripts/build-macos.sh`，會在 `dist/` 中產生 `PhoneRemo
 
 ### 網站捷徑
 
-「瀏覽」頁面上的「常用」列最多可放 4 個捷徑；點一下就會在電腦的瀏覽器中開啟該網站。點「+ 新增」並輸入網址（輸入 `bilibili.com` 就夠了）。名稱留空時會使用網頁本身的標題；圓點的顏色取自網站的主題色或圖示。按住捷徑可以編輯或刪除（用鍵盤時，按選單鍵或 Shift+F10 也一樣）。捷徑儲存在設定檔的 `shortcuts` 底下。
+「瀏覽」頁面上的「常用」列最多可放 4 個捷徑；點一下就會在電腦的瀏覽器中開啟該網站。點「+ 新增」並輸入網址（輸入 `bilibili.com` 就夠了）。在 Windows 上也可以點「填入電腦上正在看的網頁」，它會從最前面的 Chrome、Edge、Brave、Vivaldi、Opera 或 Firefox 視窗的網址列讀出網址，不會按任何鍵，也不會動到剪貼簿。名稱留空時會使用網頁本身的標題；圓點的顏色取自網站的主題色或圖示。按住捷徑可以編輯或刪除（用鍵盤時，按選單鍵或 Shift+F10 也一樣）。捷徑儲存在設定檔的 `shortcuts` 底下。
 
 ### 平板，以及橫拿手機
 
@@ -153,7 +153,7 @@ src/phone_remote/
   i18n.py          電腦端的介面語言（手機頁面的在 web/js/i18n.js）
   platforms/       每個系統一套實作，其他程式碼只使用 base.py 裡的介面
     base.py
-    windows/       input.py  windows.py  media.py  audio.py
+    windows/       input.py  windows.py  media.py  audio.py  browser.py  com.py
     macos/         input.py  windows.py  media.py
   web/             手機頁面：index.html、css/、js/（每個功能一個模組）、icons.svg、vendor/
 tests/             自動化測試，不會碰到真正的鍵盤和滑鼠

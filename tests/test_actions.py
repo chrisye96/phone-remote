@@ -217,6 +217,14 @@ class DispatcherTest(unittest.TestCase):
         state = dispatcher.handle({"a": "state"})
         self.assertEqual((state["vol"], state["muted"]), (40, True))
 
+    def test_current_page_gives_the_browsers_address(self):
+        dispatcher, platform, opened = make()
+        platform.page = "bilibili.com/video/BV1"
+        self.assertEqual(dispatcher.handle({"a": "current_page"}), {"url": "bilibili.com/video/BV1"})
+        platform.page = ""
+        self.assertEqual(dispatcher.handle({"a": "current_page"}), {"url": ""})
+        self.assertEqual(opened, [])
+
     def test_hello_reports_platform_and_features(self):
         dispatcher, _, _ = make(windows=False)
         hello = dispatcher.handle({"a": "hello"})
@@ -239,7 +247,7 @@ class FeatureSwitchTest(unittest.TestCase):
             "progress": [{"a": "seek", "to": 1}],
             "sleep_timer": [{"a": "timer", "min": 1}],
             "open_sites": [{"a": "open", "i": 0}, {"a": "shortcut_save", "url": "https://example.com"},
-                           {"a": "shortcut_delete", "i": 0}],
+                           {"a": "shortcut_delete", "i": 0}, {"a": "current_page"}],
         }
         for feature, messages in cases.items():
             dispatcher, platform, opened = make(**{feature: False})
