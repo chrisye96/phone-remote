@@ -172,5 +172,28 @@ class SeveralSessionsTest(unittest.TestCase):
         self.assertEqual(self.video.calls, [])
 
 
+@unittest.skipUnless(HAS_WINRT, "needs Windows and the winrt library")
+class SeekLogTest(unittest.TestCase):
+    def test_a_seek_is_logged_with_what_the_browser_said_before_and_after(self):
+        # A player that reports jumps late or oddly makes the phone jump wrongly; the log shows which it was
+        video = FakeSession(position=600, age=2, duration=1800)
+
+        async def seek_and_wait():
+            await media.MediaWatcher()._seek(video, 615, "Video")
+            await asyncio.sleep(0.05)
+
+        with mock.patch.object(media, "SEEK_CHECK_SECONDS", 0), self.assertLogs("phone_remote") as logs:
+            asyncio.run(seek_and_wait())
+        self.assertEqual(video.calls, [("seek", 615)])
+        self.assertIn("seek to 615.0; browser before: at 600.0 of 1800.0, PLAYING, speed 1.0, reported 2.0 s ago",
+                      logs.output[0])
+        self.assertIn("0 s after seek to 615.0; browser: at 600.0", logs.output[1])
+
+    def test_a_dropped_seek_is_logged(self):
+        with self.assertLogs("phone_remote") as logs:
+            asyncio.run(media.MediaWatcher()._seek(FakeSession(title="Video"), 30, "Song"))
+        self.assertIn("seek to 30.0 dropped", logs.output[0])
+
+
 if __name__ == "__main__":
     unittest.main()

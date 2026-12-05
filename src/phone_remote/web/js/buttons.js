@@ -17,6 +17,9 @@ function command(btn) {
 }
 
 export function initButtons() {
+  const stops = [];
+  // A locked phone or a switched app sends no pointerup, and the repeat would carry on once the page is back
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stops.forEach(stop => stop()); });
   document.querySelectorAll("button[data-k], button[data-cmd], button[data-scroll], button[data-open]").forEach(btn => {
     let delay, repeat;
     const fire = () => {
@@ -24,10 +27,14 @@ export function initButtons() {
       send(command(btn)).then(reply => replyListeners.forEach(fn => fn(reply, sent)));
     };
     const stop = () => { clearTimeout(delay); clearInterval(repeat); btn.classList.remove("on"); };
+    stops.push(stop);
     onPress(btn, e => {
       fire();
       if (e.type !== "pointerdown") return;   // a keyboard or screen reader click: nothing is being held down
       e.preventDefault();
+      // A second finger landing before the first lifts would otherwise leave the first repeat with no way to
+      // stop it, and a seek key would keep jumping on its own until pressed again
+      stop();
       btn.classList.add("on");
       if (btn.hasAttribute("data-repeat")) delay = setTimeout(() => { repeat = setInterval(fire, 130); }, 400);
     });

@@ -76,9 +76,12 @@ function showVolume(state, sent) {
 
 function applyState(state, sent) {
   const now = performance.now();
-  const newVideo = state.dur !== media.dur || state.title !== media.title;
+  // Some players nudge the length by a fraction of a second as pieces of the video arrive. Taking that for a
+  // new video dropped the hold after a jump, and a position read mid-reload (0, say) became the next jump's start
+  const newVideo = Math.abs((state.dur || 0) - media.dur) > 1 || state.title !== media.title;
   const moved = Math.abs(state.pos - media.serverPos) > 2;   // 电脑上的进度跳了，说明发生过跳转
   media.serverPos = state.pos;
+  if (now <= media.holdPos && Math.abs(state.pos - localPos()) <= 2) media.holdPos = 0;   // the jump has shown up
   const rate = state.rate === undefined ? 1 : state.rate;   // an older computer does not send it
   if (rate !== media.rate) { setPos(now > media.holdPos ? state.pos : localPos()); media.rate = rate; }
   if (newVideo || now > media.holdPlay || media.playing === null || state.playing === null) {
@@ -102,12 +105,15 @@ export function pollState() {
   send({ a: "state" }).then(state => { if (state && typeof state === "object") applyState(state, sent); });
 }
 
-// Seeking: dragging the progress bar and the Back and Fwd keys all become an absolute position for the computer
+// Seeking: dragging the progress bar and the Back and Fwd keys all become an absolute position for the computer.
+// Until the browser reports the jump, what it says is from before it, so the phone keeps its own position; some
+// players take seconds to report one. If it never shows up (the computer dropped it), the browser wins after this.
+const SEEK_HOLD_MS = 8000;
 function seekTo(pos) {
   if (!media.dur) return;
   pos = Math.max(0, Math.min(media.dur - 1, pos));
   setPos(pos);
-  media.holdPos = performance.now() + 2500;
+  media.holdPos = performance.now() + SEEK_HOLD_MS;
   send({ a: "seek", to: pos, title: media.title });   // the computer drops it if it now shows something else
   render();
 }
