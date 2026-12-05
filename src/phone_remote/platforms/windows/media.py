@@ -1,4 +1,4 @@
-"""Windows：读播放状态、标题、进度和音量，并跳转进度。
+"""Windows：读播放状态、标题和进度，并跳转进度。音量见 audio.py。
 
 播放信息来自系统的“媒体控制”接口，浏览器和大多数播放器都会向它上报。
 注意：浏览器上报“播放 / 暂停”可能晚十秒左右，跳转则一秒内就能读到。
@@ -11,7 +11,6 @@ import threading
 
 from ...mediakind import classify, readable
 from ..base import empty_media_state
-from . import audio
 from .windows import front_app
 
 try:
@@ -95,13 +94,9 @@ class MediaWatcher:
 
     async def _run(self):
         self._loop = asyncio.get_running_loop()
-        audio.init_thread()
         manager = None
         while not self._stopping:
             state = empty_media_state()
-            volume = audio.read_volume()
-            if volume:
-                state["vol"], state["muted"] = volume
             try:
                 if manager is None and SessionManager:
                     manager = await SessionManager.request_async()

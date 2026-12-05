@@ -177,6 +177,46 @@ class DispatcherTest(unittest.TestCase):
         dispatcher.handle({"a": "key", "k": "prev"})
         self.assertEqual(platform.calls, [("press", [], "next"), ("press", [], "prev")])
 
+    def test_volume_keys_answer_with_the_new_volume(self):
+        dispatcher, platform, _ = make()
+        platform.vol = (30, False)
+        self.assertEqual(dispatcher.handle({"a": "key", "k": "volup"}), {"vol": 32, "muted": False})
+        self.assertEqual(dispatcher.handle({"a": "key", "k": "voldown"}), {"vol": 30, "muted": False})
+        self.assertEqual(dispatcher.handle({"a": "key", "k": "mute"}), {"vol": 30, "muted": True})
+
+    def test_volume_key_waits_for_the_system_to_apply_it(self):
+        # Windows applies a volume key a few milliseconds after it is sent
+        dispatcher, platform, _ = make()
+        platform.vol, platform.vol_lag = (30, False), 3
+        self.assertEqual(dispatcher.handle({"a": "key", "k": "volup"}), {"vol": 32, "muted": False})
+
+    def test_volume_key_at_the_limit_answers_without_a_long_wait(self):
+        dispatcher, platform, _ = make()
+        platform.vol = (100, False)
+        started = time.monotonic()
+        self.assertEqual(dispatcher.handle({"a": "key", "k": "volup"}), {"vol": 100, "muted": False})
+        self.assertLess(time.monotonic() - started, 0.5)
+
+    def test_volume_key_answer_respects_the_volume_display_switch(self):
+        dispatcher, platform, _ = make(volume_display=False)
+        platform.vol = (30, False)
+        self.assertIsNone(dispatcher.handle({"a": "key", "k": "volup"}))
+        self.assertEqual(platform.calls, [("press", [], "volup")])
+
+    def test_other_keys_and_unreadable_volume_answer_nothing(self):
+        dispatcher, platform, _ = make()
+        platform.vol = (30, False)
+        self.assertIsNone(dispatcher.handle({"a": "key", "k": "space"}))
+        platform.vol = None
+        self.assertIsNone(dispatcher.handle({"a": "key", "k": "volup"}))
+
+    def test_state_reads_the_volume_now(self):
+        dispatcher, platform, _ = make()
+        platform.media = dict(platform.media, vol=10)
+        platform.vol = (40, True)
+        state = dispatcher.handle({"a": "state"})
+        self.assertEqual((state["vol"], state["muted"]), (40, True))
+
     def test_hello_reports_platform_and_features(self):
         dispatcher, _, _ = make(windows=False)
         hello = dispatcher.handle({"a": "hello"})

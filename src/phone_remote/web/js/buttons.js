@@ -4,6 +4,10 @@ import { onPress } from "./press.js";
 
 // data-cmd name -> function that builds the message, for commands that carry more than their name
 export const commands = {};
+const replyListeners = [];
+
+// Called with what the computer answered to a button, and when the button sent it (a volume key's answer is the new volume)
+export function onReply(fn) { replyListeners.push(fn); }
 
 function command(btn) {
   if (btn.dataset.cmd) return commands[btn.dataset.cmd] ? commands[btn.dataset.cmd]() : { a: btn.dataset.cmd };
@@ -15,7 +19,10 @@ function command(btn) {
 export function initButtons() {
   document.querySelectorAll("button[data-k], button[data-cmd], button[data-scroll], button[data-open]").forEach(btn => {
     let delay, repeat;
-    const fire = () => send(command(btn));
+    const fire = () => {
+      const sent = performance.now();
+      send(command(btn)).then(reply => replyListeners.forEach(fn => fn(reply, sent)));
+    };
     const stop = () => { clearTimeout(delay); clearInterval(repeat); btn.classList.remove("on"); };
     onPress(btn, e => {
       fire();

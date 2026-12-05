@@ -2,7 +2,7 @@
 from ..base import Platform
 from . import input as _input
 from . import windows as _windows
-from .media import MediaWatcher
+from .media import MediaWatcher, read_volume
 from .script import show_error as _show_error
 
 
@@ -22,6 +22,7 @@ class MacPlatform(Platform):
     list_windows = staticmethod(_windows.list_windows)
     focus_window = staticmethod(_windows.focus_window)
     show_error = staticmethod(_show_error)
+    volume = staticmethod(read_volume)
 
     def media_state(self):
         return self._media.state()
