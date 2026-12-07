@@ -57,7 +57,7 @@ Windows：双击 `scripts\build-windows.bat`，会在 `dist\` 里生成一个 `P
 
 macOS：运行 `sh scripts/build-macos.sh`，会在 `dist/` 里生成 `PhoneRemote.app` 和它的 zip。这个应用只能在同一种 Mac 上运行（Apple 芯片或 Intel），而且没有用 Apple 开发者账号签名，所以拿到别的 Mac 上第一次打开时需要手动确认。
 
-正式发版由 GitHub Actions 用同样的方式打包：推送 `v0.5.0` 这样的 tag 会跑测试、打包 exe 和两个 Mac 应用并发布到发布页（`.github/workflows/release.yml`）。每个 PR 也会跑测试并试打包一次。
+正式发版由 GitHub Actions 用同样的方式打包：推送 `v0.5.0` 这样的 tag 会跑测试、打包 exe 和两个 Mac 应用并发布到发布页（`.github/workflows/release.yml`）。每个 PR 也会跑测试并试打包 exe；改到 Mac 相关代码的 PR 才会连 Mac 应用一起打包，想全部打包可以手动运行（Actions > Build > Run workflow）。
 
 ## 遥控器的四个页面
 
