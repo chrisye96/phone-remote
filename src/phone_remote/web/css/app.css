@@ -252,6 +252,9 @@ nav button.on { filter:none; transform:none; }
   .sitepanel { border-color:color-mix(in srgb, var(--site, transparent) 55%, var(--line)); }
   .tabs [data-site="any"] { display:none; }
   #any .gtitle { height:28px; align-items:center; font-size:12px; margin:0 3px; }   /* as tall as the row of tabs beside it */
+  /* Beside a touchpad this big, a thin scroll strip is hard to find without looking: wider, with bigger arrows */
+  .padrow > .rocker.col { width:88px; }
+  .padrow > .rocker.col .ic { width:32px; height:32px; }
 }
 
 /* ---- Upright tablet: touchpad across the top, keys in two columns under it ---- */
@@ -285,6 +288,16 @@ nav button.on { filter:none; transform:none; }
   body.lefty { grid-template-columns:minmax(0,1fr) var(--keys) var(--rail); }
   body.lefty nav { grid-column:3; }
   body.lefty .screen > .padrow { grid-column:1; flex-direction:row-reverse; }
+}
+
+/* ---- Tablet held sideways: the navigation strip gives up width to the keys, for bigger volume keys ---- */
+@media (orientation:landscape) and (min-width:700px) and (min-height:600px) {
+  body { --rail:64px; --keys:clamp(384px, 39vw, 484px); }
+  nav { padding:4px; }
+  nav button { font-size:10px; }
+  .bar { grid-template-columns:150px 1fr 60px; }
+  .bar .rocker button, .bar .mute { height:64px; }
+  .bar .rocker.c-vol .ic { width:28px; height:28px; }
 }
 
 /* ---- Phone held sideways: the same three columns, with everything made to fit about 340 px of height ---- */
