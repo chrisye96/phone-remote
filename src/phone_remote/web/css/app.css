@@ -136,7 +136,10 @@ textarea::placeholder, input::placeholder { color:#8690a2; }
 #winlist p { color:var(--dim); font-size:13px; text-align:center; margin:auto; }
 
 /* 常驻的播放条：音量、快退 播放 快进、静音 */
-.bar { display:grid; grid-template-columns:104px 1fr 50px; gap:var(--gap); align-items:center; flex:none; margin-bottom:9px; }
+/* The seek keys show no edge of their own, only an arrow in the middle, so a thumb tapping Volume up cannot tell where
+   Rewind starts: --bargap keeps the three blocks further apart than keys that show their edges. */
+.bar { --bargap:clamp(8px, 10vw - 22px, 18px);
+       display:grid; grid-template-columns:104px minmax(0,1fr) 50px; gap:var(--bargap); align-items:center; flex:none; margin-bottom:9px; }
 .bar .rocker button, .bar .mute { height:54px; } .bar .ic { width:23px; height:23px; margin:0 auto; }
 .seek { display:grid; grid-template-columns:1fr 64px 1fr; align-items:center; height:68px; border-radius:34px; background:var(--panel); border:1px solid var(--line); }
 .seek button { background:transparent; border:0; box-shadow:none; height:56px; border-radius:28px; }
@@ -233,9 +236,9 @@ nav button.on { filter:none; transform:none; }
   body.notimeline #prog { display:flex; }
   body.notimeline #prog > :not(.vol) { visibility:hidden; }
 
-  .bar { grid-column:1 / -1; grid-row:3; grid-template-columns:96px 1fr 48px; margin-bottom:max(8px, env(safe-area-inset-bottom)); }
+  .bar { grid-column:1 / -1; grid-row:3; grid-template-columns:96px minmax(0,1fr) 48px; margin-bottom:max(8px, env(safe-area-inset-bottom)); }
   .bar .rocker button, .bar .mute { height:48px; }
-  .seek { height:56px; grid-template-columns:1fr 56px 1fr; border-radius:28px; }
+  .seek { height:56px; grid-template-columns:1fr 58px 1fr; border-radius:28px; }
   .seek button { height:48px; border-radius:24px; }
   .seek .playbtn { width:50px; height:50px; box-shadow:0 0 0 4px rgba(56,225,208,.2); }
   .playbtn .ic { width:24px; height:24px; }
@@ -260,7 +263,9 @@ nav button.on { filter:none; transform:none; }
 /* ---- Upright tablet: touchpad across the top, keys in two columns under it ---- */
 @media (min-width:700px) and (min-height:600px) and (orientation:portrait) {
   .pair, #sitegroup { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; }
-  .bar { grid-template-columns:220px 1fr 104px; }
+  .bar { grid-template-columns:220px minmax(0,1fr) 104px; }
+  /* Only as wide as the keys need: the rest of the row is empty space on both sides, where a stray tap does nothing */
+  .seek { width:min(100%, 320px); justify-self:center; grid-template-columns:1fr 84px 1fr; }
   #wins .padrow { flex:1.6; }
   #winkeys { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--gap) 12px; }
   #winkeys .gtitle { grid-column:1 / -1; }
@@ -292,26 +297,27 @@ nav button.on { filter:none; transform:none; }
 
 /* ---- Tablet held sideways: the navigation strip gives up width to the keys, for bigger volume keys ---- */
 @media (orientation:landscape) and (min-width:700px) and (min-height:600px) {
-  body { --rail:64px; --keys:clamp(384px, 39vw, 484px); }
+  body { --rail:64px; --keys:clamp(420px, 39vw, 484px); }
   nav { padding:4px; }
   nav button { font-size:10px; }
-  .bar { grid-template-columns:150px 1fr 60px; }
+  .bar { --bargap:20px; grid-template-columns:150px minmax(0,1fr) 60px; }
+  .seek { grid-template-columns:1fr 72px 1fr; }
   .bar .rocker button, .bar .mute { height:64px; }
   .bar .rocker.c-vol .ic { width:28px; height:28px; }
 }
 
 /* ---- Phone held sideways: the same three columns, with everything made to fit about 340 px of height ---- */
 @media (orientation:landscape) and (min-width:600px) and (max-height:599px) {
-  body { --rail:62px; --keys:clamp(270px, 40vw, 330px); --keyh:clamp(32px, 11.5dvh, 44px); --gap:6px; column-gap:10px; }
+  body { --rail:62px; --keys:clamp(290px, 40vw, 330px); --keyh:clamp(32px, 11.5dvh, 44px); --gap:6px; column-gap:10px; }
   header { height:22px; }
   .gtitle, .label { display:none; }
   .group, .compose { padding:7px; border-radius:16px; }
   .tabs button { height:26px; }
   nav button { font-size:10px; }
   .pad { font-size:11px; line-height:1.6; }
-  .bar { grid-template-columns:92px 1fr 46px; }
+  .bar { --bargap:clamp(8px, 1.7vw, 14px); grid-template-columns:92px minmax(0,1fr) 46px; }
   .bar .rocker button, .bar .mute { height:46px; }
-  .seek { height:52px; } .seek button { height:44px; } .seek .playbtn { width:46px; height:46px; box-shadow:0 0 0 3px rgba(56,225,208,.2); }
+  .seek { height:52px; grid-template-columns:1fr 60px 1fr; } .seek button { height:44px; } .seek .playbtn { width:46px; height:46px; box-shadow:0 0 0 3px rgba(56,225,208,.2); }
   .playbtn .ic { width:22px; height:22px; }
   /* Now playing: the title joins the status line at the top, the progress bar becomes a thin line over the keys */
   #nowcard { display:contents; }
