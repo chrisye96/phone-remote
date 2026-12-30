@@ -20,13 +20,17 @@ class PairPageTest(unittest.TestCase):
 
     def test_page_follows_the_chosen_language(self):
         self.assertIn("Scan with your phone", pairing.pair_page(self.URL))
-        i18n.set_language("zh")
+        i18n.set_language("zh-CN")
         self.addCleanup(i18n.set_language, i18n.DEFAULT)
         page = pairing.pair_page(self.URL, tray_mode=True)
         self.assertIn("用手机相机扫码", page)
         self.assertIn("重新配对", page)
-        self.assertIn('lang="zh"', page)
+        self.assertIn('lang="zh-CN"', page)
         self.assertNotRegex(page, r"__[A-Z]+__")  # every mark in the template was filled in
+        i18n.set_language("zh-TW")
+        page = pairing.pair_page(self.URL, tray_mode=True)
+        self.assertIn("用手機相機掃描", page)
+        self.assertIn('lang="zh-TW"', page)
 
     def test_page_shows_the_version_and_where_the_project_lives(self):
         page = pairing.pair_page(self.URL)

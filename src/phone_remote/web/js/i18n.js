@@ -3,7 +3,7 @@
 import { store } from "./store.js";
 
 const TABLES = {
-  zh: {
+  "zh-CN": {
     // header and connection
     "Remote": "遥控器",
     "Connecting…": "正在连接…",
@@ -176,12 +176,192 @@ const TABLES = {
     "Later": "以后再说",
     "Open new address": "打开新地址",
   },
+  "zh-TW": {
+    // header and connection
+    "Remote": "遙控器",
+    "Connecting…": "正在連線…",
+    "Connected": "已連線",
+    "Switch computer": "切換電腦",
+    "Language": "語言",
+    "Not paired yet: scan the QR code on the computer": "尚未配對：請掃描電腦上的 QR 碼",
+    "Pairing no longer valid: scan the QR code on the computer again": "配對已失效：請重新掃描電腦上的 QR 碼",
+    "Too many failed attempts: the computer ignores this device for 5 minutes": "失敗次數過多：電腦會忽略這部裝置 5 分鐘",
+    "Clocks don't match: reopen this page": "和電腦的時間不一致：請重新開啟這個頁面",
+    "Can't reach the computer: check that the program is running and both are on the same Wi-Fi": "連不上電腦：請確認程式正在執行，而且兩者連上同一個 Wi-Fi",
+    "Muted": "已靜音",
+    "Volume {n}": "音量 {n}",
+
+    // touchpad
+    "Slide to move, tap to click": "滑動可移動指標，輕點可點選",
+    "Two fingers: tap to right-click, slide to scroll": "雙指輕點可按右鍵，滑動可捲動",
+    "Hold, then slide to drag": "按住不動再滑動可拖曳",
+
+    // play
+    "Fullscreen": "全螢幕",
+    "Exit": "離開",
+    "OK": "確定",
+    "General": "通用",
+    "Bilibili": "Bilibili",
+    "Music": "音樂",
+    "Video": "影片",
+    "Back {n}s": "倒轉 {n} 秒",
+    "Fwd {n}s": "快轉 {n} 秒",
+    "Back 10s": "倒轉 10 秒",
+    "Fwd 10s": "快轉 10 秒",
+    "Skip intro": "跳過片頭",
+    "Sleep timer": "定時暫停",
+    "{n} min left": "剩 {n} 分鐘",
+    "Pausing in {n} min": "{n} 分鐘後暫停",
+    "Timer cancelled": "已取消定時",
+    "Up": "上",
+    "Down": "下",
+    "Subtitles": "字幕",
+    "Space": "空白鍵",
+    "Prev episode": "上一集",
+    "Next episode": "下一集",
+    "Danmaku": "彈幕",
+    "Like": "按讚",
+    "Player vol": "播放器音量",
+    "Player volume down": "降低播放器音量",
+    "Player volume up": "提高播放器音量",
+    "Mute": "靜音",
+    "Favorite": "收藏",
+    "Prev video": "上一部",
+    "Next video": "下一部",
+    "Theater": "劇院模式",
+    "Slower": "減速",
+    "Faster": "加速",
+    "Prev track": "上一首",
+    "Next track": "下一首",
+    "Volume down": "降低音量",
+    "Scroll up": "向上捲動",
+    "Scroll down": "向下捲動",
+    "Volume up": "提高音量",
+    "Rewind": "倒轉",
+    "Play or pause": "播放或暫停",
+    "Fast forward": "快轉",
+
+    // browse
+    "Page": "頁面",
+    "Back": "上一頁",
+    "Forward": "下一頁",
+    "Reload": "重新整理",
+    "Zoom out": "縮小",
+    "Zoom in": "放大",
+    "Tabs": "分頁",
+    "Prev tab": "上個分頁",
+    "Next tab": "下個分頁",
+    "New tab": "新增分頁",
+    "Close tab": "關閉分頁",
+    "Sites": "常用網站",
+    "Hold one to edit it": "長按可以編輯",
+    "+ Add": "+ 新增",
+    "Opened {name} on the computer": "已在電腦上開啟 {name}",
+    "Add shortcut": "新增捷徑",
+    "Edit shortcut": "編輯捷徑",
+    "Address": "網址",
+    "Name": "名稱",
+    "Leave empty to use the page's own title": "留空則使用網頁本身的標題",
+    "Cancel": "取消",
+    "Save": "儲存",
+    "Delete this shortcut": "刪除這個捷徑",
+    "Enter an address first": "請先輸入網址",
+    "Reading the page…": "正在讀取網頁…",
+    "Use the page open on the computer": "填入電腦上開啟的網頁",
+    "No web page found on the computer: open it in Chrome or Edge first": "在電腦上找不到網頁：請先用 Chrome 或 Edge 開啟",
+    "Can't save: the address should look like bilibili.com or https://…": "無法儲存：網址要像 bilibili.com 或 https://… 這樣",
+
+    // type
+    "Type here, or tap the mic on your keyboard to dictate": "在這裡打字，或點鍵盤上的麥克風聽寫",
+    "Type only": "只輸入",
+    "Type and press Enter": "輸入並按 Enter",
+    "Type something above first": "請先在上面輸入文字",
+    "Typed and pressed Enter": "已輸入並按 Enter",
+    "Typed": "已輸入",
+    "Enter": "Enter",
+    "New line": "換行",
+    "Backspace": "倒退鍵",
+    "Select all": "全選",
+    "Undo": "復原",
+    "Dictate on PC": "電腦聽寫",
+    "Backspace on PC": "電腦上的倒退鍵",
+    "New AI chat": "AI 新對話",
+    "Editing": "編輯",
+    "Control": "控制",
+    "Close": "收合",
+    "Address bar": "網址列",
+
+    // windows
+    "Tap a window to bring it to the front": "點一下視窗，把它切換到最前面",
+    "Current window": "目前的視窗",
+    "To other screen": "移到另一個螢幕",
+    "Minimize": "最小化",
+    "Maximize": "最大化",
+    "Last window": "上一個視窗",
+    "All windows": "所有視窗",
+    "Page fullscreen": "網頁全螢幕",
+    "Can't read the window list": "無法讀取視窗清單",
+    "No open windows": "沒有開啟的視窗",
+    "Current": "目前",
+
+    // navigation
+    "Play": "播放",
+    "Browse": "瀏覽",
+    "Type": "輸入",
+    "Windows": "視窗",
+
+    // computers
+    "Not paired": "未配對",
+    "Add computer…": "新增電腦…",
+    "Rename {name}…": "重新命名 {name}…",
+    "Remove {name}": "移除 {name}",
+    "Remove {name}? You will have to add it again to use it.": "要移除 {name} 嗎？之後要使用就得重新新增。",
+    "Add computer": "新增電腦",
+    "Rename this computer": "重新命名這台電腦",
+    "Add and switch": "新增並切換",
+    "Address shown on that computer's QR page": "那台電腦的 QR 碼頁面上顯示的網址",
+    "192.168.1.5:8765/#code": "192.168.1.5:8765/#配對碼",
+    "Take a photo of its QR code": "拍下它的 QR 碼",
+    "Reading the photo…": "正在辨識照片…",
+    "No QR code found in the photo: move closer so the code fills most of it, and try again":
+      "照片中找不到 QR 碼：請靠近一點，讓 QR 碼占滿大部分畫面，再試一次",
+    "That QR code is not from a Phone Remote QR page": "這個 QR 碼不是來自手機遙控器的 QR 碼頁面",
+    "Take a photo of the QR code on that computer's screen, or type the address shown under it. The address is stored only on this device.":
+      "拍下那台電腦螢幕上的 QR 碼，或輸入 QR 碼下方顯示的網址。網址只會儲存在這部裝置上。",
+    "Leave empty to use the computer's own name": "留空則使用電腦本身的名稱",
+    "Incomplete address: it should look like 192.168.1.5:8765/#code, including the part after #": "網址不完整：要像 192.168.1.5:8765/#配對碼 這樣，包含 # 後面的部分",
+    "This computer is already added": "這台電腦已經新增過了",
+    "Settings": "設定",
+    "Touchpad side when the screen is wide": "螢幕夠寬時，觸控板放在哪一側",
+    "Left": "左側",
+    "Right": "右側",
+    "Right suits steering the pointer with your right thumb.": "放在右側適合用右手拇指操控指標。",
+    "Back and Fwd jump on the General tab": "「通用」分頁上倒轉和快轉的秒數",
+    "5s": "5 秒",
+    "10s": "10 秒",
+    "15s": "15 秒",
+    "30s": "30 秒",
+    "Done": "完成",
+    "Phone Remote {v} on {name}": "{name} 上的手機遙控器 {v}",
+    // an old home screen icon
+    "Keep this icon working": "讓這個圖示一直能用",
+    "The router can give this computer a new address, and then this icon stops opening. Open the address that stays the same, add that page to your home screen, then delete this icon.": "路由器可能會給這台電腦新的位址，到時這個圖示就打不開了。請開啟不會改變的網址，把那個頁面加到主畫面，再刪除這個圖示。",
+    "Later": "稍後再說",
+    "Open new address": "開啟新網址",
+  },
 };
 
 // The language chosen in Settings. Before anyone has chosen, the phone's own language if there is a table for it.
 // The line at the top of index.html that hides the page until it is translated asks the same question.
-const wanted = (store.get("lang") || navigator.language || "").slice(0, 2);
-export const lang = TABLES[wanted] ? wanted : "en";
+// Chinese is "zh-TW" where Traditional is written and "zh-CN" otherwise; the computer side (i18n.py) sorts it the
+// same way. That also covers a plain "zh", which is how phones stored Simplified Chinese up to v0.11.2.
+function supported(tag) {
+  const parts = tag.toLowerCase().split(/[-_]/);
+  const traditional = parts.includes("hant") || (!parts.includes("hans") && parts.some(p => ["tw", "hk", "mo"].includes(p)));
+  const code = parts[0] !== "zh" ? parts[0] : traditional ? "zh-TW" : "zh-CN";
+  return TABLES[code] ? code : "en";
+}
+export const lang = supported(store.get("lang") || navigator.language || "");
 const table = TABLES[lang] || {};
 
 // Translates one piece of text; {name} style placeholders are filled in from values

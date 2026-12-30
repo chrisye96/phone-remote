@@ -16,6 +16,8 @@ html { height:100%; background:var(--bg); overscroll-behavior:none; }
 body { margin:0 auto; height:100%; height:100dvh; max-width:520px; overflow:hidden; overscroll-behavior:none;
        background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
        display:flex; flex-direction:column; padding:calc(8px + env(safe-area-inset-top)) 14px 0; }
+/* Traditional Chinese draws some characters differently, so it needs its own fonts */
+:lang(zh-TW) body { font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif; }
 [hidden] { display:none !important; }
 .ic { width:20px; height:20px; display:block; margin:0 auto 1px; pointer-events:none; flex:none; }
 

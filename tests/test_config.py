@@ -40,14 +40,22 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(config.load().token, loaded.token)
 
     def test_language_starts_as_the_computers_own_and_a_choice_is_remembered(self):
-        with mock.patch.object(config.i18n, "system_language", return_value="zh"):
+        with mock.patch.object(config.i18n, "system_language", return_value="zh-CN"):
             loaded = config.load()
-            self.assertEqual(loaded.language, "zh")
+            self.assertEqual(loaded.language, "zh-CN")
             loaded.language = "en"  # chosen in the tray menu
             config.save(loaded)
             self.assertEqual(config.load().language, "en")
             (self.data / "config.json").write_text('{"language": "klingon"}', encoding="utf-8")
-            self.assertEqual(config.load().language, "zh")
+            self.assertEqual(config.load().language, "zh-CN")
+
+    def test_simplified_chinese_saved_under_its_old_code_is_kept(self):
+        self.data.mkdir()
+        (self.data / "config.json").write_text('{"language": "zh"}', encoding="utf-8")
+        with mock.patch.object(config.i18n, "system_language", return_value="en"):
+            self.assertEqual(config.load().language, "zh-CN")
+        saved = json.loads((self.data / "config.json").read_text(encoding="utf-8"))
+        self.assertEqual(saved["language"], "zh-CN")
 
     def test_legacy_token_next_to_the_program_is_adopted(self):
         Path("token.txt").write_text("oldtoken12345678", encoding="utf-8")
