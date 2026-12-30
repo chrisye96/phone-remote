@@ -115,7 +115,7 @@ class PortFailureTest(StartTest):
                 self.assertNotIn("already", text)
 
     def test_refused_port_is_explained_in_the_chosen_language(self):
-        self.config_file.write_text(json.dumps({"language": "zh"}), encoding="utf-8")
+        self.config_file.write_text(json.dumps({"language": "zh-CN"}), encoding="utf-8")
         self.start_refused()
         (_, title, text), = self.platform.calls
         self.assertEqual(title, "手机遥控器")

@@ -47,7 +47,7 @@ h1{margin:0 0 6px}p{color:#aab;margin:6px 0}
 #qr{display:inline-block;background:#fff;padding:12px;border-radius:12px;margin:22px}#qr svg{display:block}
 #copy{font:inherit;color:#eee;background:#1a2638;border:1px solid transparent;border-radius:10px;padding:10px 14px;margin:8px 0 22px;
 cursor:pointer;display:inline-flex;align-items:center;gap:12px;max-width:100%}
-#copy:hover{border-color:#4b5261}#copy code{font-size:19px;overflow-wrap:anywhere}
+#copy:hover{border-color:#4b5261}#copy code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;overflow-wrap:anywhere}
 #copy svg{width:22px;height:22px;flex:none;color:#aab}#copy.done svg{color:#3ddc97}
 .notes{max-width:620px;margin:0 auto;font-size:14px}
 .warn{max-width:620px;margin:0 auto 30px;padding:6px 20px 14px;text-align:left;font-size:14px;

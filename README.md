@@ -38,10 +38,10 @@ To run it in a terminal window instead, which makes its output visible: `.venv\S
 
 ### Language
 
-The interface comes in English and Chinese. The first time, each side starts in the language of the device it runs on (Chinese where the system is set to Chinese, English everywhere else); after that it keeps what you choose. There are two separate settings:
+The interface comes in English, Simplified Chinese and Traditional Chinese. The first time, each side starts in the language of the device it runs on (Simplified or Traditional Chinese where the system is set to one of them, English everywhere else); after that it keeps what you choose. There are two separate settings:
 
 - **The remote on the phone**: tap the gear in the top right corner and choose under Language. Each phone remembers its own choice.
-- **The tray menu and QR page on the computer**: Language in the tray menu. In terminal mode, set `language` to `zh` in the configuration file.
+- **The tray menu and QR page on the computer**: Language in the tray menu. In terminal mode, set `language` in the configuration file to `en`, `zh-CN` (Simplified Chinese) or `zh-TW` (Traditional Chinese).
 
 ### Updates
 
@@ -61,9 +61,7 @@ Releases are built the same way by GitHub Actions: pushing a tag such as `v0.5.0
 
 ## The four screens
 
-![The four screens](docs/screens.png)
-
-(The screenshot shows an older version with Chinese labels.)
+![The four screens](docs/screens.en.png)
 
 - **Play**: what is playing (an icon for music or video, the title and artist, and the app playing it), a draggable progress bar, touchpad, Fullscreen / Exit / OK, and four sets of keys for general use, Bilibili, YouTube and music.
 - **Browse**: touchpad, browser back and forward, reload, zoom, tab switching, and shortcuts to your usual sites.
